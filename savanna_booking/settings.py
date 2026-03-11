@@ -54,10 +54,15 @@ WSGI_APPLICATION = 'savanna_booking.wsgi.application'
 # Production: PostgreSQL (set DATABASE_URL in .env)
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE':   'django.db.backends.mysql',
+        'NAME':     'savanna_booking',
+        'USER':     'root',
+        'PASSWORD': '',
+        'HOST':     '127.0.0.1',
+        'PORT':     '3306',
     }
 }
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -100,20 +105,33 @@ if not DEBUG:
     SECURE_CONTENT_TYPE_NOSNIFF    = True
     X_FRAME_OPTIONS                = 'DENY'
 
-# ── M-Pesa (django-daraja) ────────────────────────────────────
-MPESA_ENVIRONMENT     = config('MPESA_ENV', default='sandbox')
-MPESA_CONSUMER_KEY    = config('MPESA_CONSUMER_KEY')
-MPESA_CONSUMER_SECRET = config('MPESA_CONSUMER_SECRET')
-MPESA_SHORTCODE       = config('MPESA_SHORTCODE')
-MPESA_PASSKEY         = config('MPESA_PASSKEY')
-MPESA_CALLBACK_URL    = config('MPESA_CALLBACK_URL')
 
-# ── Email (optional — for booking confirmations) ──────────────
-EMAIL_BACKEND = config('EMAIL_BACKEND',
-                       default='django.core.mail.backends.console.EmailBackend')
-EMAIL_HOST     = config('EMAIL_HOST', default='')
-EMAIL_PORT     = config('EMAIL_PORT', cast=int, default=587)
-EMAIL_USE_TLS  = config('EMAIL_USE_TLS', cast=bool, default=True)
-EMAIL_HOST_USER     = config('EMAIL_HOST_USER', default='')
-EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
-DEFAULT_FROM_EMAIL  = config('DEFAULT_FROM_EMAIL', default='noreply@savannabooking.com')
+# MPESA_ENVIRONMENT     = config('MPESA_ENV', default='sandbox')
+# MPESA_CONSUMER_KEY    = config('MPESA_CONSUMER_KEY')
+# MPESA_CONSUMER_SECRET = config('MPESA_CONSUMER_SECRET')
+# MPESA_SHORTCODE       = config('MPESA_SHORTCODE')
+# MPESA_PASSKEY         = config('MPESA_PASSKEY')
+# MPESA_CALLBACK_URL    = config('MPESA_CALLBACK_URL')
+#
+# # ── Email (optional — for booking confirmations) ──────────────
+# EMAIL_BACKEND = config('EMAIL_BACKEND',
+#                        default='django.core.mail.backends.console.EmailBackend')
+# EMAIL_HOST     = config('EMAIL_HOST', default='')
+# EMAIL_PORT     = config('EMAIL_PORT', cast=int, default=587)
+# EMAIL_USE_TLS  = config('EMAIL_USE_TLS', cast=bool, default=True)
+# EMAIL_HOST_USER     = config('EMAIL_HOST_USER', default='')
+# EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+# DEFAULT_FROM_EMAIL  = config('DEFAULT_FROM_EMAIL', default='noreply@savannabooking.com')
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+MPESA_ENVIRONMENT = 'sandbox'
+MPESA_CONSUMER_KEY = '8Gfatc9TrbPP05zby7BjdRkKoGayXmgAzDYG0lNXYKAReKOU'
+MPESA_CONSUMER_SECRET = '8KJi2bFd0RLL0dMEgS1OCwr09Jck995LlbcaZcB8qVz57KgTtT6mPbq092miAeCd'
+MPESA_SHORTCODE = '174379'
+MPESA_EXPRESS_SHORTCODE = '174379'
+MPESA_SHORTCODE_TYPE = 'paybill'
+MPESA_PASSKEY = 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'
+MPESA_INITIATOR_USERNAME = 'testapi'
+MPESA_INITIATOR_SECURITY_CREDENTIALS = 'Safaricom999!*!'

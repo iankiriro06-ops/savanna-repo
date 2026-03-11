@@ -1,7 +1,15 @@
 #!/usr/bin/env python
 """Django's command-line utility for administrative tasks."""
+"""
+WSGI config for savanna_booking project.
+It exposes the WSGI callable as a module-level variable named ``application``.
+For more information on this file, see
+https://docs.djangoproject.com/en/6.0/howto/deployment/wsgi/
+"""
 import os
 import sys
+import pymysql
+pymysql.install_as_MySQLdb()
 
 
 def main():

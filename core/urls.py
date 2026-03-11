@@ -23,4 +23,9 @@ urlpatterns = [
     # M-Pesa
     path('mpesa/callback/', views.mpesa_callback, name='mpesa_callback'),
     path('profile/', views.profile_view, name='profile'),
+    #destinations
+    path('kenya/', views.kenya_destinations, name='kenya_destinations'),
+    path('destinations/south-africa/', views.south_africa, name='destinations_south_africa'),
+    path('destinations/tanzania/', views.tanzania, name='destinations_tanzania'),
+    path('destinations/', views.destinations_hub, name='destinations_hub'),
 ]

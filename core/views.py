@@ -243,3 +243,15 @@ def profile_view(request):
     else:
         form = ProfileForm(instance=request.user)
     return render(request, 'core/profile.html', {'form': form})
+from django.shortcuts import render
+
+def kenya_destinations(request):
+    # Optional: pass a list of tours/destinations in Kenya
+    # For now, we'll just render the template
+    return render(request, 'core/kenya.html')
+def south_africa(request):
+    return render(request, 'core/south_africa.html')
+def tanzania(request):
+    return render(request, 'core/tanzania.html')
+def destinations_hub(request):
+    return render(request, 'core/destinations_hub.html')

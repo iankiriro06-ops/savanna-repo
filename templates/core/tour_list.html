@@ -1,13 +1,29 @@
 {% extends 'core/base.html' %}
 {% block title %}Savanna & Soul — African Experiences{% endblock %}
 {% block content %}
+<style>
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0.9;
+    pointer-events: none;
+    animation: fly 1s ease-out forwards;
+  }
 
+  @keyframes fly {
+    0% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+  }
+</style>
 <!-- HERO -->
 <div style="height:100vh;background:linear-gradient(160deg,#1a1208 0%,#2d1a08 40%,#3d2510 100%);position:relative;display:flex;align-items:center;overflow:hidden;">
   <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&q=80') center/cover;opacity:0.25;"></div>
   <div style="position:relative;z-index:2;padding:0 48px;max-width:700px;">
-    <div style="color:var(--gold);font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:20px;">Discover the Continent</div>
-    <h1 style="font-size:clamp(3rem,6vw,5.5rem);color:white;line-height:1.08;margin-bottom:24px;">Where the <em style="color:var(--gold);font-style:italic;">Wild</em><br>Calls You Home</h1>
+    <div style="color:var(--gold);font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:20px;">The Script Surgeons present.....</div>
+    <h1 id="party-header" style="font-size:clamp(3rem,6vw,5.5rem);color:white;line-height:1.08;margin-bottom:24px;">
+  Where the <em style="color:var(--gold);font-style:italic;">Wild</em><br>Calls You Home
+</h1>
     <p style="color:#c4b49a;font-size:1.15rem;line-height:1.7;margin-bottom:40px;font-weight:300;">Immersive safari adventures, cultural journeys, and untamed landscapes across the most extraordinary continent on Earth.</p>
     <div style="display:flex;gap:16px;flex-wrap:wrap;">
       <a href="#tours" class="btn-primary">Explore Experiences</a>
@@ -30,10 +46,19 @@
   <p class="section-sub">Filter by destination or activity type to find your perfect African adventure.</p>
 
   <div class="filters">
-    <a href="?" class="filter-btn {% if not selected_country and not selected_category %}active{% endif %}">All</a>
-    <a href="?country=kenya"       class="filter-btn {% if selected_country == 'kenya' %}active{% endif %}">🇰🇪 Kenya</a>
-    <a href="?country=southafrica" class="filter-btn {% if selected_country == 'southafrica' %}active{% endif %}">🇿🇦 South Africa</a>
-    <a href="?country=tanzania"    class="filter-btn {% if selected_country == 'tanzania' %}active{% endif %}">🇹🇿 Tanzania</a>
+    <a href="{% url 'destinations_hub' %}"
+   class="filter-btn {% if request.resolver_match.url_name == 'destinations_hub' %}active{% endif %}">
+  🌍 All
+</a>
+    <a href="{% url 'kenya_destinations' %}" class="filter-btn {% if selected_country == 'kenya' %}active{% endif %}">🇰🇪 Kenya</a>
+  <a href="{% url 'destinations_south_africa' %}"
+   class="filter-btn {% if request.resolver_match.url_name == 'destinations_south_africa' %}active{% endif %}">
+  🇿🇦 South Africa
+</a>
+    <a href="{% url 'destinations_tanzania' %}"
+   class="filter-btn {% if request.resolver_match.url_name == 'destinations_tanzania' %}active{% endif %}">
+  🇹🇿 Tanzania
+</a>
     <a href="?country=morocco"     class="filter-btn {% if selected_country == 'morocco' %}active{% endif %}">🇲🇦 Morocco</a>
     <a href="?country=uganda"      class="filter-btn {% if selected_country == 'uganda' %}active{% endif %}">🇺🇬 Uganda</a>
     <a href="?category=safari"     class="filter-btn {% if selected_category == 'safari' %}active{% endif %}">🦁 Safari</a>
@@ -75,4 +100,34 @@
   </div>
   {% endif %}
 </div>
+    <script>
+  const header = document.getElementById('party-header');
+
+  function explode() {
+    const colors = ['#ff3f3f','#ff7f3f','#ffdb3f','#3fff7f','#3f7fff','#b93fff'];
+    for(let i=0; i<50; i++) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+      const x = Math.random() * 300 - 150 + 'px';
+      const y = Math.random() * -300 + 'px';
+      const r = Math.random() * 720 + 'deg';
+
+      confetti.style.setProperty('--x', x);
+      confetti.style.setProperty('--y', y);
+      confetti.style.setProperty('--r', r);
+
+      header.appendChild(confetti);
+
+      setTimeout(() => { confetti.remove(); }, 1000);
+    }
+  }
+
+  // Trigger confetti on page load
+  window.addEventListener('load', explode);
+
+  // Optional: also trigger on click
+  header.addEventListener('click', explode);
+</script>
 {% endblock %}
